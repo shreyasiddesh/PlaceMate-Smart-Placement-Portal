@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>PlaceMate - Recruiter</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">PlaceMate</span>
+    <span class="spacer"></span>
+    <span class="who" id="who"></span>
+    <button class="btn secondary small" id="logout" type="button">Log out</button>
+  </header>
+
+  <main class="container">
+    <h2>Recruiter dashboard</h2>
+    <div id="approval-banner" class="banner hidden" role="status"></div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="jobs" type="button">My jobs</button>
+      <button class="tab" data-tab="post" type="button" id="post-tab">Post a job</button>
+      <button class="tab" data-tab="applicants" type="button">Applicants</button>
+    </div>
+
+    <section id="tab-jobs" class="tab-panel">
+      <div id="jobs-list"></div>
+    </section>
+
+    <section id="tab-post" class="tab-panel hidden">
+      <form id="job-form" class="card" novalidate>
+        <h3 id="job-form-title">Post a job</h3>
+        <div class="form-grid">
+          <div class="wide"><label for="j-title">Title</label><input id="j-title" maxlength="150" required></div>
+          <div class="wide"><label for="j-description">Description</label><textarea id="j-description" maxlength="4000" required></textarea></div>
+          <div><label for="j-location">Location</label><input id="j-location" maxlength="150"></div>
+          <div>
+            <label for="j-type">Job type</label>
+            <select id="j-type">
+              <option value="FULL_TIME">Full time</option><option value="INTERNSHIP">Internship</option>
+              <option value="PART_TIME">Part time</option><option value="CONTRACT">Contract</option>
+            </select>
+          </div>
+          <div><label for="j-salary-min">Salary from</label><input id="j-salary-min" type="number" min="0" step="1000"></div>
+          <div><label for="j-salary-max">Salary up to</label><input id="j-salary-max" type="number" min="0" step="1000"></div>
+          <div><label for="j-cgpa">Minimum CGPA</label><input id="j-cgpa" type="number" min="0" max="10" step="0.1" value="0"></div>
+          <div><label for="j-deadline">Application deadline</label><input id="j-deadline" type="date"></div>
+          <div class="wide">
+            <label for="j-branches">Eligible branches</label>
+            <input id="j-branches" placeholder="Computer Science,Information Technology" maxlength="255">
+            <div class="hint">Comma separated. Leave empty to allow every branch.</div>
+          </div>
+          <div id="j-status-wrap" class="hidden">
+            <label for="j-status">Status</label>
+            <select id="j-status"><option value="OPEN">Open</option><option value="CLOSED">Closed</option></select>
+          </div>
+        </div>
+        <p id="job-error" class="field-error"></p>
+        <div class="row">
+          <button class="btn" type="submit" id="job-save">Publish job</button>
+          <button class="btn secondary hidden" type="button" id="job-cancel">Cancel editing</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="tab-applicants" class="tab-panel hidden">
+      <div class="card">
+        <label for="applicant-job">Job</label>
+        <select id="applicant-job"></select>
+      </div>
+      <div id="applicants-list"></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/recruiter.js"></script>
+</body>
+</html>

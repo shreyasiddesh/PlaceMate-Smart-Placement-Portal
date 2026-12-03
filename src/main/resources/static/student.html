@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>PlaceMate - Student</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">PlaceMate</span>
+    <span class="spacer"></span>
+    <span class="who" id="who"></span>
+    <button class="btn secondary small" id="logout" type="button">Log out</button>
+  </header>
+
+  <main class="container">
+    <h2>Student dashboard</h2>
+    <div class="tabs">
+      <button class="tab active" data-tab="jobs" type="button">Jobs</button>
+      <button class="tab" data-tab="applications" type="button">My applications</button>
+      <button class="tab" data-tab="interview" type="button">Mock interview</button>
+    </div>
+
+    <section id="tab-jobs" class="tab-panel">
+      <form id="job-search" class="row card" novalidate>
+        <input id="job-q" type="search" placeholder="Search jobs by title" aria-label="Search jobs by title">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div id="jobs-list" class="grid"></div>
+      <div id="jobs-pager"></div>
+    </section>
+
+    <section id="tab-applications" class="tab-panel hidden">
+      <div id="applications-list"></div>
+    </section>
+
+    <section id="tab-interview" class="tab-panel hidden">
+      <div id="interview-start" class="card">
+        <h3>Start a mock interview</h3>
+        <p class="muted">Questions come from the PlaceMate question bank. Answers are scored by transparent keyword rules.</p>
+        <div class="form-grid">
+          <div>
+            <label for="iv-category">Category</label>
+            <select id="iv-category">
+              <option value="">Technical mix (Java, SQL, DBMS, OOP)</option>
+              <option value="JAVA">Java</option>
+              <option value="SQL">SQL</option>
+              <option value="DBMS">DBMS</option>
+              <option value="OOP">OOP</option>
+              <option value="HR">HR</option>
+            </select>
+          </div>
+          <div>
+            <label for="iv-count">Number of questions</label>
+            <select id="iv-count">
+              <option>3</option><option selected>5</option><option>8</option><option>10</option>
+            </select>
+          </div>
+        </div>
+        <p><button class="btn" id="iv-start" type="button">Start interview</button></p>
+      </div>
+      <div id="interview-main"></div>
+      <div id="interview-history"></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>

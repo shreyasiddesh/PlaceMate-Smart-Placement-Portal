@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>PlaceMate - Login</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-title">
+      <h1>PlaceMate</h1>
+      <p class="muted">Smart placement and mock interview portal</p>
+    </div>
+
+    <div id="flash" class="banner hidden" role="alert"></div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="login" type="button">Log in</button>
+        <button class="tab" data-tab="student" type="button">Student sign up</button>
+        <button class="tab" data-tab="recruiter" type="button">Recruiter sign up</button>
+      </div>
+
+      <section id="tab-login" class="tab-panel">
+        <form id="login-form" novalidate>
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="username" required>
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+          <p id="login-error" class="field-error"></p>
+          <button class="btn" type="submit" id="login-btn">Log in</button>
+        </form>
+      </section>
+
+      <section id="tab-student" class="tab-panel hidden">
+        <form id="student-form" novalidate>
+          <div class="form-grid">
+            <div><label for="s-name">Full name</label><input id="s-name" required></div>
+            <div><label for="s-email">Email</label><input id="s-email" type="email" autocomplete="username" required></div>
+            <div><label for="s-password">Password</label><input id="s-password" type="password" autocomplete="new-password" required></div>
+            <div><label for="s-phone">Phone</label><input id="s-phone" inputmode="tel" placeholder="9876543210" required></div>
+            <div><label for="s-roll">Roll number</label><input id="s-roll" required></div>
+            <div><label for="s-branch">Branch</label><input id="s-branch" placeholder="Computer Science" required></div>
+            <div><label for="s-cgpa">CGPA (0-10)</label><input id="s-cgpa" type="number" step="0.01" min="0" max="10" required></div>
+            <div><label for="s-year">Graduation year</label><input id="s-year" type="number" min="2000" max="2100" value="2026" required></div>
+          </div>
+          <p class="hint">Password: 8-64 characters with an uppercase letter, a lowercase letter, a digit and a special character; no spaces; must not contain your email name.</p>
+          <p id="student-error" class="field-error"></p>
+          <button class="btn" type="submit" id="student-btn">Create student account</button>
+        </form>
+      </section>
+
+      <section id="tab-recruiter" class="tab-panel hidden">
+        <form id="recruiter-form" novalidate>
+          <div class="form-grid">
+            <div><label for="r-name">Full name</label><input id="r-name" required></div>
+            <div><label for="r-email">Work email</label><input id="r-email" type="email" autocomplete="username" required></div>
+            <div><label for="r-password">Password</label><input id="r-password" type="password" autocomplete="new-password" required></div>
+            <div><label for="r-phone">Phone</label><input id="r-phone" inputmode="tel" required></div>
+            <div><label for="r-designation">Designation</label><input id="r-designation" placeholder="HR Manager"></div>
+            <div><label for="r-company">Company name</label><input id="r-company" required></div>
+            <div><label for="r-industry">Industry</label><input id="r-industry"></div>
+            <div><label for="r-website">Website</label><input id="r-website" placeholder="https://example.com"></div>
+            <div class="wide"><label for="r-location">Company location</label><input id="r-location"></div>
+          </div>
+          <p class="hint">An admin must approve your account before you can post jobs. You can log in meanwhile.</p>
+          <p id="recruiter-error" class="field-error"></p>
+          <button class="btn" type="submit" id="recruiter-btn">Create recruiter account</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
